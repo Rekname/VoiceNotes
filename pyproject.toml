@@ -1,0 +1,64 @@
+[project]
+name = "voicenotes"
+version = "1.0.0"
+description = "Стенограммы, субтитры и конспекты аудиозаписей с разделением по спикерам"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyside6>=6.9",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "av>=14.0",
+    "platformdirs>=4.3",
+    "huggingface-hub>=0.34",
+    "faster-whisper>=1.2.1",
+    "gigaam @ https://github.com/salute-developers/GigaAM/archive/7447938d791c4f3e643386ee22c33777004293a5.zip",
+    "pyannote-audio>=4.0.7,<4.1",
+    "torchcodec>=0.10,<0.11",
+    "sherpa-onnx>=1.12",
+    "llama-cpp-python>=0.3.36",
+]
+
+[project.optional-dependencies]
+cpu = ["torch>=2.10,<2.11", "torchaudio>=2.10,<2.11"]
+cuda = ["torch>=2.10,<2.11", "torchaudio>=2.10,<2.11"]
+
+[project.gui-scripts]
+voicenotes = "voicenotes.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cuda", extra = "cuda" },
+]
+torchaudio = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cuda", extra = "cuda" },
+]
+llama-cpp-python = { index = "llama-cpp-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "llama-cpp-cpu"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
+explicit = true
+
